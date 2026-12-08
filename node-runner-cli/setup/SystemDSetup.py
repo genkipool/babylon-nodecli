@@ -170,6 +170,13 @@ class SystemDSetup(BaseSetup):
             run_shell_command(
                 "sudo rm -rf /etc/nginx/{sites-available,sites-enabled}", shell=True
             )
+        # The radixdlt nginx configuration uses `stream`, a module Debian 12 ships apart from
+        # nginx (Ubuntu's nginx already loads it); without it nginx refuses to start.
+        stream_module = run_shell_command(
+            "dpkg -s libnginx-mod-stream", shell=True, fail_on_error=False
+        )
+        if stream_module.returncode != 0:
+            run_shell_command("sudo apt install -y libnginx-mod-stream", shell=True)
 
     @staticmethod
     def make_nginx_secrets_directory():
@@ -501,6 +508,7 @@ class SystemDSetup(BaseSetup):
         systemd_config.core_node.engine_state_enabled = BaseSetup.ask_engine_state_api(
             argument_object.auto_approve
         )
+        systemd_config.core_node.set_memory_profile(argument_object.memory_profile)
         return systemd_config.core_node
 
     @staticmethod

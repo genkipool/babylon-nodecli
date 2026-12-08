@@ -24,10 +24,10 @@ log.level=debug
 api.port={{core_node.core_api_port}}
 api.transactions.enable=true
 api.sign.enable=true
-api.bind.address=0.0.0.0
+api.bind.address={{core_node.core_api_address or '127.0.0.1'}}
 
 api.system.port={{core_node.system_api_port}}
-api.system.bind_address=0.0.0.0
+api.system.bind_address={{core_node.system_api_address or '127.0.0.1'}}
 
 db.location=/home/radixdlt/babylon-ledger
 

@@ -99,6 +99,15 @@ def systemdcommand(systemdcommand_args=None, parent=systemd_parser):
             action="store",
         ),
         argument(
+            "-mp",
+            "--memoryprofile",
+            help="Memory profile of the node. default: 12 GB heap. low: 2 GB heap, 512 MB "
+            "direct memory and MALLOC_ARENA_MAX=2 (the R2 profile, about 4 GB in all)",
+            action="store",
+            default="default",
+            choices=["default", "low"],
+        ),
+        argument(
             "-n",
             "--networkid",
             help="Network id of network you want to connect.For stokenet it is 2 and for mainnet it is 1."

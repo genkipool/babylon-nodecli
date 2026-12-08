@@ -198,10 +198,10 @@ log.level=debug
 api.port=3333
 api.transactions.enable=true
 api.sign.enable=true
-api.bind.address=0.0.0.0
+api.bind.address=127.0.0.1
 
 api.system.port=3334
-api.system.bind_address=0.0.0.0
+api.system.bind_address=127.0.0.1
 
 db.location=/home/radixdlt/babylon-ledger
 
@@ -251,10 +251,10 @@ log.level=debug
 api.port=3333
 api.transactions.enable=true
 api.sign.enable=true
-api.bind.address=0.0.0.0
+api.bind.address=127.0.0.1
 
 api.system.port=3334
-api.system.bind_address=0.0.0.0
+api.system.bind_address=127.0.0.1
 
 db.location=/home/radixdlt/babylon-ledger
 """
@@ -304,10 +304,10 @@ log.level=debug
 api.port=3333
 api.transactions.enable=true
 api.sign.enable=true
-api.bind.address=0.0.0.0
+api.bind.address=127.0.0.1
 
 api.system.port=3334
-api.system.bind_address=0.0.0.0
+api.system.bind_address=127.0.0.1
 
 db.location=/home/radixdlt/babylon-ledger
 

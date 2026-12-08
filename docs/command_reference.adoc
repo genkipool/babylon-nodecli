@@ -202,6 +202,7 @@ usage: babylonnode systemd config [-h] [-a] [-d CONFIGDIR]
                                   [-miau MIGRATION_AUTH_USER]
                                   [-miap MIGRATION_AUTH_PASSWORD]
                                   [-miba MIGRATION_BECH_ADDRESS]
+                                  [-mp {default,low}]
                                   [-n NETWORKID] [-nk] [-r RELEASE]
                                   [-t TRUSTEDNODE] [-v VALIDATOR]
                                   [-x NGINXRELEASE] [-xc {true,false}]
@@ -257,6 +258,10 @@ optional arguments:
   -miba MIGRATION_BECH_ADDRESS, --migration_bech_address MIGRATION_BECH_ADDRESS
                         The bech address of the olympia node to migrate the
                         ledger from
+  -mp {default,low}, --memoryprofile {default,low}
+                        Memory profile of the node. default: 12 GB heap. low:
+                        2 GB heap, 512 MB direct memory and MALLOC_ARENA_MAX=2
+                        (the R2 profile, about 4 GB in all)
   -n NETWORKID, --networkid NETWORKID
                         Network id of network you want to connect.For stokenet
                         it is 2 and for mainnet it is 1.If not provided you

@@ -1,2 +1,5 @@
+{% if core_node.malloc_arena_max %}
+MALLOC_ARENA_MAX={{core_node.malloc_arena_max}}
+{% endif %}
 JAVA_OPTS="{{core_node.java_opts}}"
 RADIX_NODE_KEYSTORE_PASSWORD={{core_node.keydetails.keystore_password}}

@@ -46,6 +46,7 @@ class SystemDConfigArguments:
         self.networkid = args.networkid
         self.validator = args.validator
         self.auto_approve = args.autoapprove
+        self.memory_profile = getattr(args, "memoryprofile", "default")
 
 
 def validate_ip(hostip: str):

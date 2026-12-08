@@ -9,6 +9,15 @@ from setup.BaseSetup import BaseSetup
 from utils.Prompts import Prompts
 from utils.utils import Helpers
 
+LOW_MEMORY_JAVA_OPTS = (
+    "--enable-preview -server -Xms2g -Xmx2g "
+    "-XX:MaxDirectMemorySize=512m "
+    "-XX:+HeapDumpOnOutOfMemoryError -XX:+UseCompressedOops "
+    "-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts "
+    "-Djavax.net.ssl.trustStoreType=jks -Djava.security.egd=file:/dev/urandom "
+    "-DLog4jContextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector"
+)
+
 
 class CoreSystemdConfig(BaseConfig):
     def __init__(self, config_dict: dict):
@@ -28,7 +37,13 @@ class CoreSystemdConfig(BaseConfig):
         self.core_api_port: str = "3333"
         self.system_api_port: str = "3334"
         self.engine_state_api_port: str = "3336"
-        self.engine_state_api_address: str = "0.0.0.0"
+        # The node's APIs listen on loopback: nginx, on the same machine, reaches them on
+        # 127.0.0.1. Set another address only to reach them from elsewhere on purpose.
+        self.core_api_address: str = "127.0.0.1"
+        self.system_api_address: str = "127.0.0.1"
+        self.engine_state_api_address: str = "127.0.0.1"
+        # MALLOC_ARENA_MAX for the node's environment; empty leaves glibc's default.
+        self.malloc_arena_max: str = ""
         self.java_opts: str = (
             "--enable-preview -server -Xms12g -Xmx12g  "
             "-XX:MaxDirectMemorySize=2048m "
@@ -38,6 +53,13 @@ class CoreSystemdConfig(BaseConfig):
             "-DLog4jContextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector"
         )
         super().__init__(config_dict)
+
+    def set_memory_profile(self, profile):
+        """`low` is the R2 profile measured on Stokenet and mainnet: a 2 GB heap, 512 MB of
+        direct memory and two malloc arenas. `default` keeps the 12 GB heap."""
+        if profile == "low":
+            self.java_opts = LOW_MEMORY_JAVA_OPTS
+            self.malloc_arena_max = "2"
 
     def ask_trusted_node(self, trusted_node):
         if not trusted_node:
