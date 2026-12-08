@@ -41,7 +41,7 @@ def latest_release(repo_name="radixdlt/babylon-node") -> str:
     prepared = req.prepare()
     prepared.headers["Content-Type"] = "application/json"
     prepared.headers["user-agent"] = "babylonnode-cli"
-    resp = Helpers.send_request(prepared, print_response=False)
+    resp = Helpers.send_request(prepared, print_response=False, remote=True)
     if not resp.ok:
         print("Failed to get latest release from github. The response was:")
         print(f"https://ghproxy.radixdlt.com/{repo_name}")

@@ -28,7 +28,8 @@ def radix_live_download():
     if not os.path.isfile("RADIXDB-INDEX.tar.zst"):
         # refactor to use requests
         url = "https://snapshots.radix.live/latest-snapshot-INDEX.sh"
-        response = requests.get(url, verify=False)
+        # This script is executed next: its TLS certificate must be checked.
+        response = requests.get(url, timeout=60)
         if response.status_code == 200:
             with open("latest-snapshot-INDEX.sh", "wb") as file:
                 file.write(response.content)

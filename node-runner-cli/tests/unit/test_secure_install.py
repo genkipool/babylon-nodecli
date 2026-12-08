@@ -3,6 +3,7 @@ import os
 import stat
 import tempfile
 import unittest
+import unittest.mock
 
 import responses
 
@@ -125,3 +126,27 @@ def current_umask():
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RemoteRequestTests(unittest.TestCase):
+    def sent_verify(self, **kwargs):
+        import requests
+        from unittest import mock
+
+        from utils.utils import Helpers
+
+        prepared = requests.Request("GET", "https://example.org/x").prepare()
+        reply = mock.Mock(content=b"{}")
+        reply.json.return_value = {}
+        with mock.patch.object(requests.Session, "send", return_value=reply) as send:
+            Helpers.send_request(prepared, print_response=False, **kwargs)
+        return send.call_args.kwargs["verify"]
+
+    def test_internet_fetches_always_verify_tls(self):
+        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("VERIFY_SSL", None)
+            self.assertIs(self.sent_verify(remote=True), True)
+
+    def test_the_nodes_own_nginx_keeps_the_old_behaviour(self):
+        os.environ.pop("VERIFY_SSL", None)
+        self.assertIs(self.sent_verify(), False)

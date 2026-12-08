@@ -19,9 +19,9 @@ class AnsibleRunner:
         prepared = req.prepare()
         if token is not None:
             prepared.headers["Authorization"] = token
-        resp = Helpers.send_request(prepared, print_response=False)
+        resp = Helpers.send_request(prepared, print_response=False, remote=True)
 
-        resp = Helpers.send_request(prepared, print_response=False)
+        resp = Helpers.send_request(prepared, print_response=False, remote=True)
         if not resp.ok:
             print(
                 f"{resp.status_code} error retrieving ansible playbook.. Exiting the command..."

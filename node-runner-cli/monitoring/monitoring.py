@@ -19,7 +19,7 @@ class Monitoring:
         req = requests.Request("GET", f"{default_prometheus_yaml_url}")
         prepared = req.prepare()
 
-        resp = Helpers.send_request(prepared, print_response=False)
+        resp = Helpers.send_request(prepared, print_response=False, remote=True)
 
         if not resp.ok:
             print(
@@ -103,7 +103,7 @@ class Monitoring:
     def setup_datasource(default_datasource_cfg_url, monitoring_config_dir):
         req = requests.Request("GET", f"{default_datasource_cfg_url}")
         prepared = req.prepare()
-        resp = Helpers.send_request(prepared, print_response=False)
+        resp = Helpers.send_request(prepared, print_response=False, remote=True)
         Path(f"{monitoring_config_dir}/grafana/provisioning/datasources").mkdir(
             parents=True, exist_ok=True
         )
@@ -135,7 +135,7 @@ class Monitoring:
         for file in files:
             req = requests.Request("GET", f"{default_dashboard_cfg_url}/{file}")
             prepared = req.prepare()
-            resp = Helpers.send_request(prepared, print_response=False)
+            resp = Helpers.send_request(prepared, print_response=False, remote=True)
             Path(f"{monitoring_config_dir}/grafana/provisioning/dashboards").mkdir(
                 parents=True, exist_ok=True
             )
@@ -175,7 +175,7 @@ class Monitoring:
     def setup_monitoring_containers(default_monitoring_cfg_url, monitoring_config_dir):
         req = requests.Request("GET", f"{default_monitoring_cfg_url}")
         prepared = req.prepare()
-        resp = Helpers.send_request(prepared, print_response=False)
+        resp = Helpers.send_request(prepared, print_response=False, remote=True)
         Path(monitoring_config_dir).mkdir(parents=True, exist_ok=True)
         with open(f"{monitoring_config_dir}/node-monitoring.yml", "wb") as f:
             f.write(resp.content)

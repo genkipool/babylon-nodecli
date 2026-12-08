@@ -125,11 +125,20 @@ class Helpers:
         )
 
     @staticmethod
-    def send_request(prepared, print_request=False, print_response=True):
+    def send_request(
+        prepared, print_request=False, print_response=True, remote=False
+    ):
+        """Sends a prepared request.
+
+        remote=True is for anything fetched from the internet (releases,
+        playbooks, configs): its TLS certificate is always verified. Requests
+        to the node's own nginx keep the old behaviour, as that nginx serves a
+        self-signed certificate: verified only when VERIFY_SSL is set.
+        """
         if print_request or os.getenv(PRINT_REQUEST) is not None:
             Helpers.pretty_print_request(prepared)
         s = requests.Session()
-        verify_ssl = os.getenv("VERIFY_SSL", False)
+        verify_ssl = True if remote else os.getenv("VERIFY_SSL", False)
         resp = s.send(prepared, verify=verify_ssl)
         if Helpers.is_json(resp.content):
             response_content = json.dumps(resp.json(), indent=2)
