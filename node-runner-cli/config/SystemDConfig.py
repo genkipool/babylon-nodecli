@@ -62,8 +62,9 @@ class SystemDConfig(BaseConfig):
 
     def create_environment_file(self):
         run_shell_command(f"mkdir -p {self.core_node.node_secrets_dir}", shell=True)
+        # Holds RADIX_NODE_KEYSTORE_PASSWORD: owner-only.
         self.render_environment().to_file(
-            f"{self.core_node.node_secrets_dir}/environment"
+            f"{self.core_node.node_secrets_dir}/environment", mode=0o600
         )
 
     def create_environment_yaml(self):

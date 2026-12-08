@@ -1,3 +1,4 @@
+import os
 from os.path import dirname, join
 
 import yaml
@@ -29,6 +30,14 @@ class Renderer:
         yaml.add_representer(type(None), represent_none)
         return yaml.safe_load(self.rendered)
 
-    def to_file(self, filepath: str):
-        with open(filepath, "w") as f:
+    def to_file(self, filepath: str, mode=None):
+        if mode is None:
+            with open(filepath, "w") as f:
+                f.write(self.rendered)
+            return
+        # Created with the mode, and chmod'ed in case the file already existed,
+        # so a secret is never readable by other users, not even for a moment.
+        fd = os.open(filepath, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+        os.fchmod(fd, mode)
+        with os.fdopen(fd, "w") as f:
             f.write(self.rendered)

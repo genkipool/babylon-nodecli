@@ -112,6 +112,13 @@ class SystemDSetup(BaseSetup):
         run_shell_command(command, shell=True)
 
     @staticmethod
+    def download_verified(url, file_name):
+        # TLS is checked by wget; the file is then checked against the
+        # sha256 GitHub publishes for the release asset.
+        run_shell_command(["wget", "-O", file_name, url])
+        github.verify_download(url, file_name)
+
+    @staticmethod
     def download_binaries(
         binary_location_url,
         library_location_url,
@@ -119,15 +126,7 @@ class SystemDSetup(BaseSetup):
         node_version,
         auto_approve=None,
     ):
-        run_shell_command(
-            [
-                "wget",
-                "--no-check-certificate",
-                "-O",
-                "babylon-node-dist.zip",
-                binary_location_url,
-            ]
-        )
+        SystemDSetup.download_verified(binary_location_url, "babylon-node-dist.zip")
         run_shell_command("unzip babylon-node-dist.zip", shell=True)
         run_shell_command(f"mkdir -p {node_dir}/{node_version}", shell=True)
         if os.listdir(f"{node_dir}/{node_version}"):
@@ -146,15 +145,7 @@ class SystemDSetup(BaseSetup):
         )
 
         # Download and unzip library
-        run_shell_command(
-            [
-                "wget",
-                "--no-check-certificate",
-                "-O",
-                "babylon-node-lib.zip",
-                library_location_url,
-            ]
-        )
+        SystemDSetup.download_verified(library_location_url, "babylon-node-lib.zip")
         run_shell_command("unzip babylon-node-lib.zip", shell=True)
         run_shell_command(f"sudo mkdir -p /usr/lib/jni", shell=True)
         run_shell_command(f"sudo chown radixdlt:radixdlt /usr/lib/jni", shell=True)
@@ -216,14 +207,8 @@ class SystemDSetup(BaseSetup):
         else:
             continue_nginx = "Y"
         if Helpers.check_Yes(continue_nginx):
-            run_shell_command(
-                [
-                    "wget",
-                    "--no-check-certificate",
-                    "-O",
-                    "radixdlt-nginx.zip",
-                    nginx_config_location_url,
-                ]
+            SystemDSetup.download_verified(
+                nginx_config_location_url, "radixdlt-nginx.zip"
             )
             run_shell_command(
                 f"sudo unzip -o radixdlt-nginx.zip -d {nginx_etc_dir}", shell=True
